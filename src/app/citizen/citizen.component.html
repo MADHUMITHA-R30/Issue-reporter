@@ -1,0 +1,63 @@
+<div class="citizen-container" *ngIf="!isLoggedIn">
+  <h2>Citizen Login</h2>
+  <input [(ngModel)]="username" placeholder="Enter username" />
+  <input [(ngModel)]="password" placeholder="Enter password" type="password" />
+  <button (click)="login()">Login</button>
+  <button (click)="register()">Register</button>
+</div>
+<div class="citizen-container" *ngIf="isLoggedIn">
+  <h2>Report a Civic Issue</h2>
+  <!-- description input -->
+  <input
+    [(ngModel)]="description"
+    placeholder="Describe the issue (or record)"
+  />
+  <!-- 🎙 voice recording -->
+  <div class="voice-controls">
+    <button type="button" (click)="startRecording()" [disabled]="isRecording">
+      🎙 Start Recording
+    </button>
+    <button type="button" (click)="stopRecording()" [disabled]="!isRecording">
+      ⏹ Stop
+    </button>
+    <audio *ngIf="voiceNote" [src]="voiceNote" controls></audio>
+  </div>
+  <input [(ngModel)]="location" placeholder="Enter location" />
+  <select [(ngModel)]="category" (change)="checkOther($event)">
+    <option value="" disabled selected>Select category</option>
+    <option value="Road">Road</option>
+    <option value="Streetlight">Streetlight</option>
+    <option value="Trash">Trash</option>
+    <option value="Other">Other</option>
+  </select>
+  <input
+    *ngIf="category === 'Other'"
+    [(ngModel)]="otherCategory"
+    placeholder="Type your category"
+  />
+  <input type="file" (change)="onPhotoSelected($event)" />
+  <div *ngIf="photo"><img [src]="photo" alt="Preview" class="preview" /></div>
+  <button (click)="submitIssue()">Submit Issue</button>
+  <h3>My Issues</h3>
+  <div *ngFor="let issue of getMyIssues()" class="issue-card">
+    <p>
+      <b>{{ issue.category }}</b
+      >: {{ issue.description }}
+    </p>
+    <p>Location: {{ issue.location }}</p>
+    <p>Status: {{ issue.status }}</p>
+    <img
+      *ngIf="issue.beforePhoto"
+      [src]="issue.beforePhoto"
+      alt="Before"
+      class="preview"
+    />
+    <img
+      *ngIf="issue.afterPhoto"
+      [src]="issue.afterPhoto"
+      alt="After"
+      class="preview"
+    />
+  </div>
+  <button (click)="logout()">Logout</button>
+</div>

@@ -1,0 +1,45 @@
+<div *ngIf="!isLoggedIn" class="admin-login">
+  <h3>Enter Admin Password</h3>
+  <input type="password" [(ngModel)]="passwordInput" placeholder="Password" />
+  <button (click)="login()">Login</button>
+</div>
+
+<div *ngIf="isLoggedIn" class="admin-container">
+  <h2>Admin Dashboard</h2>
+
+  <select [(ngModel)]="filterDept">
+    <option value="">All Departments</option>
+    <option value="Public Works">Public Works</option>
+    <option value="Electricity">Electricity</option>
+    <option value="Sanitation">Sanitation</option>
+    <option value="Other">Other</option>
+  </select>
+
+  <div *ngFor="let issue of getFilteredIssues()" class="issue-card">
+    <p><b>Description:</b> {{ issue.description }}</p>
+    <p><b>Category:</b> {{ issue.category }}</p>
+    <p><b>Department:</b> {{ issue.department }}</p>
+    <p><b>Location:</b> {{ issue.location }}</p>
+    <img *ngIf="issue.photo" [src]="issue.photo" class="preview" />
+
+    <p><b>Status:</b> {{ issue.status }}</p>
+
+    <div
+      *ngIf="issue.status === 'Acknowledged' || issue.status === 'Resolved'"
+      class="file-upload-row"
+    >
+      <div class="file-input">
+        <label>Before Fix:</label>
+        <input type="file" (change)="onBeforePhoto(issue, $event)" />
+      </div>
+
+      <div class="file-input">
+        <label>After Fix:</label>
+        <input type="file" (change)="onAfterPhoto(issue, $event)" />
+      </div>
+    </div>
+
+    <button (click)="updateStatus(issue, 'Acknowledged')">Acknowledge</button>
+    <button (click)="updateStatus(issue, 'Resolved')">Resolve</button>
+  </div>
+</div>

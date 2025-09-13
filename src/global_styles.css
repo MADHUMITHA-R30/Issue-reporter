@@ -1,0 +1,9 @@
+/* Full background image for the whole page */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: url('https://thumbs.dreamstime.com/z/road-to-problem-solving-natural-landscape-word-solution-written-64508225.jpg')
+    no-repeat center center fixed;
+  background-size: cover;
+}

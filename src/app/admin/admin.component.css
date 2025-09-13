@@ -1,0 +1,56 @@
+.admin-container {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+.issue-card {
+  border: 1px solid #90caf9;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 15px;
+  background: #f1f8ff;
+}
+
+.issue-card img {
+  width: 100%;
+  max-height: 150px;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+
+button {
+  margin-right: 10px;
+  margin-top: 8px;
+  padding: 5px 12px;
+  background: #1976d2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.file-upload-row {
+  display: flex;
+  justify-content: center; /* center align items instead of pushing to corners */
+  gap: 20px; /* equal gap between Before & After */
+  margin: 10px 0;
+  flex-wrap: wrap; /* allows stacking on small screens */
+}
+
+.file-input {
+  flex: 1; /* both take equal space */
+  display: flex;
+  flex-direction: column;
+  min-width: 200px; /* ensures they don’t shrink too much */
+  max-width: 300px; /* keeps them neat on large screens */
+}
+
+.file-input label {
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.file-input input[type='file'] {
+  width: 100%; /* expand file input inside column */
+}
